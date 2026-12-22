@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple student task manager to organise assignments, exams and daily tasks.">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <h2>Task Manager</h2>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#add">Add task</a>
+    <a href="#tasks">My tasks</a>
+  </nav>
+
+  <main>
+    <section id="dashboard">
+      <h1>Student Task Manager</h1>
+      <div class="cards">
+        <div class="card">Total <strong id="total">0</strong></div>
+        <div class="card">Completed <strong id="completed">0</strong></div>
+        <div class="card">Pending <strong id="pending">0</strong></div>
+        <div class="card">Progress <strong id="percent">0%</strong></div>
+      </div>
+      <progress id="bar" max="100" value="0"></progress>
+      <h3>Due today</h3>
+      <ul id="todayList"></ul>
+    </section>
+
+    <section id="add">
+      <h2 id="formTitle">Add task</h2>
+      <form id="taskForm" novalidate>
+        <input id="title" placeholder="Task title" maxlength="80" aria-label="Title">
+        <textarea id="description" placeholder="Description (optional)" aria-label="Description"></textarea>
+        <select id="priority" aria-label="Priority">
+          <option>High</option>
+          <option selected>Medium</option>
+          <option>Low</option>
+        </select>
+        <input type="date" id="due" aria-label="Due date">
+        <p id="error" role="alert"></p>
+        <button type="submit" id="saveBtn">Add task</button>
+        <button type="button" id="cancelBtn" hidden>Cancel</button>
+      </form>
+    </section>
+
+    <section id="tasks">
+      <h2>My tasks</h2>
+      <div class="filters">
+        <input id="search" placeholder="Search by title" aria-label="Search">
+        <select id="status" aria-label="Status">
+          <option>All</option><option>Pending</option><option>Completed</option>
+        </select>
+        <select id="filterPriority" aria-label="Priority filter">
+          <option value="All">All priorities</option>
+          <option>High</option><option>Medium</option><option>Low</option>
+        </select>
+        <select id="sort" aria-label="Sort">
+          <option value="asc">Earliest due first</option>
+          <option value="desc">Latest due first</option>
+        </select>
+      </div>
+      <ul id="taskList"></ul>
+      <p id="empty">No tasks to show.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

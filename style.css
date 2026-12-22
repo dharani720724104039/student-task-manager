@@ -1,0 +1,133 @@
+:root {
+  --bg: #141b2d;
+  --panel: #1f2942;
+  --text: #e8ecf4;
+  --accent: #7cc4ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+}
+
+.sidebar {
+  width: 200px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  padding: 24px;
+}
+
+.sidebar a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.sidebar a:hover { color: var(--accent); }
+
+main {
+  flex: 1;
+  min-width: 0;
+  max-width: 900px;
+  padding: 24px;
+}
+
+section { margin-bottom: 36px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+progress {
+  width: 100%;
+  margin-top: 16px;
+  accent-color: var(--accent);
+}
+
+form, .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+input, select, textarea, button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid #3a476b;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+#title, textarea, #search, #error { width: 100%; }
+#error { color: #ff9c9c; margin: 0; }
+
+button {
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+ul { list-style: none; padding: 0; }
+
+.task {
+  background: var(--panel);
+  border-left: 5px solid;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.task button {
+  margin-right: 8px;
+  margin-top: 6px;
+  padding: 6px 12px;
+}
+
+.High { border-color: #ff7b7b; }
+.Medium { border-color: #ffc766; }
+.Low { border-color: #6fdc9c; }
+.done h4 { text-decoration: line-through; opacity: .6; }
+
+@media (max-width: 700px) {
+  body { display: block; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+  .sidebar a {
+    display: inline-block;
+    margin-right: 14px;
+  }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
